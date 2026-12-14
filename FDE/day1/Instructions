@@ -1,0 +1,100 @@
+# Day 1 Classroom Activities  - Instructions
+
+
+## The invoice data
+
+| id      | vendor    | amount |
+|---------|-----------|--------|
+| INV-101 | ABC Ltd   | 85000  |
+| INV-102 | XYZ Corp  | 142500 |
+| INV-103 | ABC Ltd   | 550000 |
+| INV-104 | Delta Ltd | 25000  |
+| INV-105 | XYZ Corp  | 47500  |
+| INV-106 | ABC Ltd   | 120000 |
+
+The data is a list. Each invoice in the list is a dictionary with three keys: id, vendor and amount.
+
+---
+
+## Activity - Vendor spend report
+
+**Practises:** looping over a list of dictionaries, reading values by key, adding and updating keys in a dictionary
+
+### Scenario
+
+Finance wants to know how much money was invoiced to each vendor. Right now they only have the list of individual invoices.
+
+### Your task
+
+1. Start with an empty dictionary called total_by_vendor. The vendor name will be the key and the running total will be the value.
+2. Loop through the invoices one at a time.
+3. For each invoice, look at its vendor.
+   - If this vendor is already a key in your dictionary, add this invoice's amount to the total already stored.
+   - If this vendor is not in the dictionary yet, create the key and set its value to this invoice's amount.
+4. When the first loop is finished, loop through the dictionary and print one line per vendor showing the vendor name and its total.
+
+### Hint
+
+Ask yourself one question at the start of each loop: "Have I seen this vendor before?" The answer decides whether you add to a total or create a new one.
+
+### Expected result
+
+Three lines, one per vendor:
+
+| Vendor    | Total  |
+|-----------|--------|
+| ABC Ltd   | 755000 |
+| XYZ Corp  | 190000 |
+| Delta Ltd | 25000  |
+
+Check your work by hand: ABC Ltd has three invoices (85000 + 550000 + 120000). XYZ Corp has two (142500 + 47500). Delta Ltd has one.
+
+### Stretch
+
+Find and print the vendor with the highest total. The answer is ABC Ltd with 755000.
+
+---
+
+## Activity 2 - Approval queue
+
+**Practises:** a for loop, if / elif / else inside a loop, adding a new key to a dictionary, building a list with append, counting with len
+
+### Scenario
+
+Every invoice needs an approver, and the approver depends on the amount. Some invoices need extra attention, so the team also wants a short list of those.
+
+### The rule
+
+| Amount                  | Approver           |
+|-------------------------|--------------------|
+| Above 500000            | Finance Controller |
+| Above 100000            | Manager            |
+| 100000 or below         | Standard Process   |
+
+This is the same rule from the multiple-decisions lesson (file 04).
+
+### Your task
+
+1. Start with an empty list called escalated.
+2. Loop through the invoices one at a time.
+3. For each invoice, work out the approver using the rule above and store it in the invoice as a new key called approver.
+4. Print one line per invoice in the form: id, an arrow, then the approver.
+5. If the approver is anything other than Standard Process, add that invoice's id to the escalated list.
+6. When the loop is finished, print the escalated list, then print how many items it holds.
+
+### Hint
+
+The escalated list must be created before the loop starts. If you create it inside the loop, it resets on every pass and you will only ever see the last invoice.
+
+### Expected result
+
+| Invoice | Approver           |
+|---------|--------------------|
+| INV-101 | Standard Process   |
+| INV-102 | Manager            |
+| INV-103 | Finance Controller |
+| INV-104 | Standard Process   |
+| INV-105 | Standard Process   |
+| INV-106 | Manager            |
+
+Then the escalated list contains three ids: INV-102, INV-103 and INV-106. The count is 3.

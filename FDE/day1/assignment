@@ -1,0 +1,40 @@
+invoices = [{
+    "id": "INV-101",
+    "vendor": "ABC Supplies",
+    "amount": 1500.00
+},
+{   
+"id": "INV-102",
+    "vendor": "XYZ Services",
+    "amount": 2500.00
+},
+{
+    "id": "INV-103",
+    "vendor": "ABC Supplies",
+    "amount": 3500.00
+},
+{
+    "id": "INV-104",
+    "vendor": "PQR Solutions",
+    "amount": 4500.00}]
+
+total_by_vendor = {}
+
+def calculate_total_by_vendor(invoices):
+    for invoice in invoices:
+        vendor = invoice["vendor"]
+        amount = invoice["amount"]
+        if vendor in total_by_vendor:
+            total_by_vendor[vendor] += amount
+        else:
+            total_by_vendor[vendor] = amount
+    # After aggregation, convert the total_by_vendor dictionary to a list of dictionaries
+    result = [{"vendor": vendor, "amount": amount} for vendor, amount in total_by_vendor.items()]
+    return result
+
+result = calculate_total_by_vendor(invoices)
+
+for entry in result:
+    print(f"Vendor: {entry['vendor']}, Total Amount: {entry['amount']}")
+
+

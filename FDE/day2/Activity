@@ -1,0 +1,16 @@
+1. Create a folder by name data
+2. Create a csv file for invoices
+3. write a function to read from csv(using relative path) and print all the records
+
+Activity 2
+
+1. write a funciton to read from csv 
+    - only those records with amount > 50000 and from vendor having character 's' in th name.
+    - sum the amount and return it
+    - handle the try except to avoid any blank or invalid values
+    - print the sum outside the function
+
+Activity 3
+
+1. write a function to append a new record in csv
+2. add a new reecord to the existing csv file at the end
