@@ -1,0 +1,4 @@
+enrollment_id,student_name,email,course,fee_paid,status
+101,Arun,arun@example.com,Python,12000,Active
+102,Meena,meena@example.com,Playwright,15000,Active
+86ca3702-43bb-405b-b1b7-21d45bc985eb,Aditi R,aditi@example.com,FDE-1,15060.0,Active
